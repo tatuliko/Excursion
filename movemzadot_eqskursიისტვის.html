@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>მოვემზადოთ ექსკურსიისთვის!</title>
+<style>
+:root{--green:#287a4b;--green2:#e9f5ec;--ink:#24352b;--muted:#65756b;--line:#dce8df;--orange:#f28b36;--blue:#eaf3fb}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f4;color:var(--ink);font-family:"Noto Sans Georgian","Sylfaen",Arial,sans-serif;line-height:1.55}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:auto;padding:22px}
+header{background:linear-gradient(135deg,#e4f4e8,#f7fbf5);border:1px solid #d5e8d9;border-radius:22px;padding:24px;margin-bottom:18px}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--green);font-size:14px;font-weight:bold}
+h1{font-size:clamp(27px,5vw,42px);line-height:1.2;margin:15px 0 8px;color:#205b38}
+header p{margin:0;color:#52685a}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;margin-top:18px}
+.hero img{width:100%;height:190px;object-fit:cover;border-radius:15px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0;box-shadow:0 5px 18px #1d51200a}
+h2{font-size:22px;margin:0 0 12px;color:#245f3c}
+h3{margin:0 0 8px;font-size:18px}
+.small{color:var(--muted);font-size:14px}
+.progressline{height:10px;background:#e5eee7;border-radius:99px;overflow:hidden;margin-top:8px}
+#progress{height:100%;width:0;background:var(--green);transition:width .25s}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.stat{background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:12px;font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}
+.tab{border:1px solid var(--line);background:white;border-radius:12px;padding:10px 6px;color:#385344;font-size:13px}
+.tab.active{background:var(--green);color:white;border-color:var(--green)}
+.task{display:none}.task.active{display:block}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.option{border:2px solid var(--line);background:#fff;border-radius:13px;padding:12px;text-align:left;min-height:56px;color:var(--ink)}
+.option:hover{border-color:#78ad88}
+.option.selected{border-color:var(--green);background:#edf7ef}
+.option.correct{border-color:#299653;background:#eaf7ed}
+.option.wrong{border-color:#d95d51;background:#fff0ee}
+.action{border:0;background:var(--green);color:#fff;padding:11px 18px;border-radius:12px;font-weight:bold}
+.action.secondary{background:#edf4ef;color:#285c3d;border:1px solid #cbded0}
+.action:disabled{opacity:.45;cursor:not-allowed}
+.feedback{margin:12px 0;padding:11px 13px;border-radius:12px;display:none}
+.feedback.show{display:block}.feedback.good{background:#e9f7ed;color:#23663a}.feedback.bad{background:#fff1ed;color:#963e32}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.itemgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.item{border:2px solid var(--line);border-radius:13px;padding:12px;text-align:center;background:white}
+.item .emoji{font-size:32px;display:block}
+.item.chosen{border-color:var(--green);background:#edf7ef}
+.item.right{border-color:#299653;background:#eaf7ed}
+.compass{width:min(270px,75vw);aspect-ratio:1;border-radius:50%;margin:18px auto;background:radial-gradient(circle,#fff 0 49%,#e6f1e8 50% 52%,#fff 53%);border:7px solid #d9e8dc;position:relative;display:grid;place-items:center}
+.compass:before{content:"";position:absolute;width:3px;height:78%;background:#b7c9ba}
+.compass:after{content:"";position:absolute;width:78%;height:3px;background:#b7c9ba}
+.compass span{position:absolute;font-weight:bold;font-size:18px;background:white;padding:2px 7px;border-radius:7px;z-index:1}
+.n{top:7px;color:#d54e42}.s{bottom:7px}.e{right:7px}.w{left:7px}
+.compass .needle{font-size:48px;color:#d64d42;z-index:2;text-shadow:0 1px white}
+.mapbox{background:#edf5e9;border-radius:15px;padding:15px}
+.route{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.route div{background:white;border:1px solid #d5e4d5;border-radius:12px;padding:13px 5px}
+.route .arrow{font-size:22px;color:var(--green)}
+input[type=text]{width:100%;padding:12px;border:1px solid #cbd9ce;border-radius:10px;font:inherit}
+textarea{width:100%;min-height:85px;border:1px solid #cbd9ce;border-radius:10px;padding:12px;font:inherit}
+.result{font-size:20px;font-weight:bold;color:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:16px}
+@media(max-width:650px){.wrap{padding:12px}.hero{grid-template-columns:1fr}.hero img{height:160px}.tabs{grid-template-columns:repeat(2,1fr)}.itemgrid{grid-template-columns:repeat(2,1fr)}.options{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="topline"><span>ბუნებისმეტყველება • ინტერაქტიული რესურსი</span><span>🌿 III–IV კლასი</span></div>
+ <h1>მოვემზადოთ ექსკურსიისთვის!</h1>
+ <p>გახდი პატარა მკვლევარი — დაგეგმე გასვლა, დაიცავი უსაფრთხოების წესები და ისწავლე ორიენტირება.</p>
+ <div class="hero">
+  <div><h3>მზად ხარ თავგადასავლისთვის?</h3><p class="small">შეასრულე დავალებები სათითაოდ. თითოეული პასუხის შემდეგ ნახავ, სწორად უპასუხე თუ არა.</p>
+   <div class="stats"><div class="stat">⭐ ქულა: <b id="score">0</b></div><div class="stat">✓ დასრულებული: <b id="done">0/5</b></div></div>
+   <div class="progressline"><div id="progress"></div></div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80" alt="მწვანე ტყის ბილიკი">
+ </div>
+</header>
+
+<section class="panel">
+ <h2>დავალებები</h2>
+ <p class="small">მასწავლებელი ირჩევს დავალებას. მოსწავლეები რიგრიგობით გამოდიან ეკრანთან და პასუხობენ ინდივიდუალურად.</p>
+ <div class="tabs">
+  <button class="tab active" data-tab="0">1. ზურგჩანთა</button>
+  <button class="tab" data-tab="1">2. უსაფრთხოება</button>
+  <button class="tab" data-tab="2">3. კომპასი</button>
+  <button class="tab" data-tab="3">4. მიმართულება</button>
+  <button class="tab" data-tab="4">5. დაგეგმვა</button>
+ </div>
+
+ <div class="task active" id="task0">
+  <h3>🎒 დავალება 1 — ჩაალაგე ზურგჩანთა</h3>
+  <p>აირჩიე ის ნივთები, რომლებიც ექსკურსიის დროს გამოგადგება. შეგიძლია რამდენიმე პასუხის მონიშვნა.</p>
+  <div class="itemgrid" id="packing">
+   <button class="item" data-good="1"><span class="emoji">💧</span>წყალი</button>
+   <button class="item" data-good="1"><span class="emoji">🧭</span>კომპასი</button>
+   <button class="item" data-good="1"><span class="emoji">🔦</span>ფანარი</button>
+   <button class="item" data-good="1"><span class="emoji">🩹</span>პირველადი დახმარების ნაკრები</button>
+   <button class="item" data-good="0"><span class="emoji">🎮</span>სათამაშო კონსოლი</button>
+   <button class="item" data-good="1"><span class="emoji">🧥</span>ამინდის შესაბამისი ტანსაცმელი</button>
+   <button class="item" data-good="0"><span class="emoji">📺</span>ტელევიზორი</button>
+   <button class="item" data-good="1"><span class="emoji">🥪</span>საკვები</button>
+  </div>
+  <div class="row" style="margin-top:14px"><button class="action" onclick="checkPacking()">პასუხის შემოწმება</button><button class="action secondary" onclick="resetPacking()">გასუფთავება</button></div>
+  <div class="feedback" id="feed0"></div>
+ </div>
+
+ <div class="task" id="task1">
+  <h3>⚠️ დავალება 2 — უსაფრთხოება</h3>
+  <p id="safetyQuestion">ექსკურსიის დროს ჯგუფს ჩამოვრჩი. როგორ მოვიქცე?</p>
+  <div class="options" id="safetyOptions">
+   <button class="option" data-correct="0">გავაგრძელო მარტო გზა.</button>
+   <button class="option" data-correct="1">გავჩერდე უსაფრთხო ადგილას და დავუკავშირდე მასწავლებელს ან პასუხისმგებელ უფროსს.</button>
+   <button class="option" data-correct="0">უცნობ ბილიკს გავუყვე.</button>
+  </div>
+  <div class="row"><button class="action" onclick="checkSingle(1,'safetyOptions','feed1')">პასუხის შემოწმება</button><button class="action secondary" onclick="nextSafety()">სხვა კითხვა</button></div>
+  <div class="feedback" id="feed1"></div>
+ </div>
+
+ <div class="task" id="task2">
+  <h3>🧭 დავალება 3 — გაიცანი კომპასი</h3>
+  <p>კომპასი გვეხმარება ჰორიზონტის მხარეების განსაზღვრაში. დააკვირდი გამოსახულებას და უპასუხე კითხვას.</p>
+  <div class="compass"><span class="n">N</span><span class="s">S</span><span class="e">E</span><span class="w">W</span><span class="needle">▲</span></div>
+  <p><b>რომელი ასო აღნიშნავს აღმოსავლეთს?</b></p>
+  <div class="options" id="compassOptions">
+   <button class="option" data-correct="0">N</button><button class="option" data-correct="0">S</button><button class="option" data-correct="1">E</button><button class="option" data-correct="0">W</button>
+  </div>
+  <button class="action" onclick="checkSingle(2,'compassOptions','feed2')">პასუხის შემოწმება</button>
+  <div class="feedback" id="feed2"></div>
+  <p class="small">დაიმახსოვრე: N — ჩრდილოეთი; S — სამხრეთი; E — აღმოსავლეთი; W — დასავლეთი.</p>
+ </div>
+
+ <div class="task" id="task3">
+  <h3>🗺️ დავალება 4 — იპოვე მიმართულება</h3>
+  <p>წარმოიდგინე, რომ რუკაზე ჩრდილოეთი ზემოთ არის. ტყიდან მდინარისკენ გადაადგილებისას მიდიხარ აღმოსავლეთით.</p>
+  <div class="mapbox">
+   <div class="route">
+    <div>🌲<br><b>ტყე</b><br><small>საწყისი ადგილი</small></div>
+    <div class="arrow">➜</div>
+    <div>🌊<br><b>მდინარე</b><br><small>დანიშნულების ადგილი</small></div>
+   </div>
+  </div>
+  <p><b>რომელი მიმართულებით უნდა იმოძრაო ტყიდან მდინარისკენ?</b></p>
+  <div class="options" id="directionOptions">
+   <button class="option" data-correct="0">დასავლეთით</button>
+   <button class="option" data-correct="1">აღმოსავლეთით</button>
+   <button class="option" data-correct="0">სამხრეთით</button>
+   <button class="option" data-correct="0">ჩრდილოეთით</button>
+  </div>
+  <button class="action" onclick="checkSingle(3,'directionOptions','feed3')">პასუხის შემოწმება</button>
+  <div class="feedback" id="feed3"></div>
+ </div>
+
+ <div class="task" id="task4">
+  <h3>✏️ დავალება 5 — დაგეგმე ექსკურსია</h3>
+  <p>წარმოიდგინე, რომ შენ უნდა დაგეგმო ექსკურსია ბუნებაში. შეავსე ქვემოთ მოცემული ველები.</p>
+  <label for="place"><b>1. სად წახვიდოდი?</b></label>
+  <input id="place" type="text" placeholder="მაგალითად: ტყეში, ტბასთან...">
+  <br><br>
+  <label for="things"><b>2. რომელი სამი ნივთი დაგჭირდება?</b></label>
+  <input id="things" type="text" placeholder="ჩამოწერე სამი ნივთი">
+  <br><br>
+  <label for="rule"><b>3. დაასახელე უსაფრთხოების ერთი წესი.</b></label>
+  <textarea id="rule" placeholder="ჩემი უსაფრთხოების წესი იქნება..."></textarea>
+  <br><br>
+  <button class="action" onclick="finishPlan()">პასუხის დასრულება</button>
+  <div class="feedback" id="feed4"></div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>შეჯამება</h2>
+ <p>გაიხსენე, რა ისწავლე დღეს:</p>
+ <ul>
+  <li>ექსკურსიის წინ საჭიროა მარშრუტისა და საჭირო ნივთების დაგეგმვა.</li>
+  <li>ლაშქრობისას აუცილებელია უსაფრთხოების წესების დაცვა.</li>
+  <li>კომპასი გვეხმარება მიმართულების განსაზღვრაში.</li>
+  <li>ჰორიზონტის ძირითადი მხარეებია ჩრდილოეთი, სამხრეთი, აღმოსავლეთი და დასავლეთი.</li>
+ </ul>
+ <p class="result" id="finalResult">შენი შედეგი: 0 ქულა</p>
+ <button class="action secondary" onclick="resetAll()">რესურსის თავიდან დაწყება</button>
+</section>
+<footer>ინტერაქტიული სასწავლო რესურსი • „მოვემზადოთ ექსკურსიისთვის!“</footer>
+</div>
+<script>
+let score=0, completed=new Set(), safetyIndex=0;
+const safetyQuestions=[
+ {q:"ექსკურსიის დროს ჯგუფს ჩამოვრჩი. როგორ მოვიქცე?",a:["გავაგრძელო მარტო გზა.","გავჩერდე უსაფრთხო ადგილას და დავუკავშირდე მასწავლებელს ან პასუხისმგებელ უფროსს.","უცნობ ბილიკს გავუყვე."],c:1},
+ {q:"ტყეში მცენარის ან უცნობი კენკრის დანახვისას რას გააკეთებ?",a:["დავკრეფ და გავსინჯავ.","არ შევეხები და უფროსს ვკითხავ.","ჩემს მეგობარს მივაწვდი."],c:1},
+ {q:"როგორ უნდა მოვიქცეთ ექსკურსიის დროს ბუნებაში?",a:["ნაგავი ადგილზე დავტოვოთ.","მცენარეები დავაზიანოთ.","ნაგავი თან წამოვიღოთ და ბუნება დავიცვათ."],c:2},
+ {q:"რატომ უნდა ვიცოდეთ წინასწარ ექსკურსიის მარშრუტი?",a:["რომ ვიცოდეთ სად მივდივართ და უსაფრთხოდ ვიმოძრაოთ.","რომ ჯგუფს ჩამოვშორდეთ.","მარშრუტის ცოდნა საჭირო არ არის."],c:0}
+];
+function showTask(n){document.querySelectorAll('.task').forEach((x,i)=>x.classList.toggle('active',i===n));document.querySelectorAll('.tab').forEach((x,i)=>x.classList.toggle('active',i===n));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTask(+b.dataset.tab)));
+document.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('chosen')));
+function feedback(id,msg,good){let f=document.getElementById(id);f.textContent=msg;f.className='feedback show '+(good?'good':'bad')}
+function mark(n,points){if(!completed.has(n)){completed.add(n);score+=points;}update()}
+function update(){document.getElementById('score').textContent=score;document.getElementById('done').textContent=completed.size+'/5';document.getElementById('progress').style.width=(completed.size*20)+'%';document.getElementById('finalResult').textContent='შენი შედეგი: '+score+' ქულა';}
+function checkPacking(){let buttons=[...document.querySelectorAll('#packing .item')],selected=buttons.filter(b=>b.classList.contains('chosen'));let good=buttons.filter(b=>b.dataset.good==='1');let correct=selected.length===good.length&&selected.every(b=>b.dataset.good==='1');buttons.forEach(b=>{if(b.dataset.good==='1')b.classList.add('right');else if(b.classList.contains('chosen'))b.classList.add('wrong')});if(correct){feedback('feed0','ყოჩაღ! ყველა საჭირო ნივთი სწორად შეარჩიე.',true);mark(0,2)}else feedback('feed0','კიდევ ერთხელ დაფიქრდი: აირჩიე წყალი, კომპასი, ფანარი, პირველადი დახმარების ნაკრები, შესაბამისი ტანსაცმელი და საკვები.',false)}
+function resetPacking(){document.querySelectorAll('#packing .item').forEach(b=>b.classList.remove('chosen','right','wrong'));document.getElementById('feed0').className='feedback'}
+function checkSingle(n,box,feed){let opts=[...document.querySelectorAll('#'+box+' .option')],sel=opts.find(b=>b.classList.contains('selected'));if(!sel){feedback(feed,'ჯერ აირჩიე პასუხი.',false);return}let ok=sel.dataset.correct==='1';opts.forEach(b=>{if(b.dataset.correct==='1')b.classList.add('correct');else if(b===sel)b.classList.add('wrong')});if(ok){feedback(feed,'სწორია! ძალიან კარგი პასუხია.',true);mark(n,2)}else feedback(feed,'ეს პასუხი არ არის სწორი. კიდევ ერთხელ დაფიქრდი და სცადე.',false)}
+['safetyOptions','compassOptions','directionOptions'].forEach(id=>document.querySelectorAll('#'+id+' .option').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#'+id+' .option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')})));
+function nextSafety(){safetyIndex=(safetyIndex+1)%safetyQuestions.length;let q=safetyQuestions[safetyIndex];document.getElementById('safetyQuestion').textContent=q.q;let box=document.getElementById('safetyOptions');box.innerHTML=q.a.map((a,i)=>`<button class="option" data-correct="${i===q.c?1:0}">${a}</button>`).join('');box.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>{box.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')}));document.getElementById('feed1').className='feedback'}
+function finishPlan(){let p=document.getElementById('place').value.trim(),t=document.getElementById('things').value.trim(),r=document.getElementById('rule').value.trim();if(!p||!t||!r){feedback('feed4','გთხოვ, შეავსე სამივე ველი.',false);return}feedback('feed4','კარგია! ექსკურსიის დაგეგმვისას გაითვალისწინე ადგილი, საჭირო ნივთები და უსაფრთხოების წესები.',true);mark(4,2)}
+function resetAll(){score=0;completed.clear();safetyIndex=0;update();resetPacking();['feed1','feed2','feed3','feed4'].forEach(id=>document.getElementById(id).className='feedback');['safetyOptions','compassOptions','directionOptions'].forEach(id=>document.querySelectorAll('#'+id+' .option').forEach(b=>b.classList.remove('selected','correct','wrong')));document.getElementById('place').value='';document.getElementById('things').value='';document.getElementById('rule').value='';showTask(0)}
+</script>
+</body>
+</html>
