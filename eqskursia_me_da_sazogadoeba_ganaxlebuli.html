@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ექსკურსიას ვგეგმავთ ერთად — მე და საზოგადოება</title>
+<style>
+:root{--g:#326b4b;--pale:#edf5ef;--ink:#26372d;--muted:#65756b;--line:#dce6de;--gold:#f1b85b}
+*{box-sizing:border-box}body{margin:0;background:#f5f7f5;color:var(--ink);font-family:"Noto Sans Georgian",Sylfaen,Arial,sans-serif;line-height:1.55}
+button,input,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:960px;margin:auto;padding:22px}
+.hero{background:#eaf3eb;border:1px solid #d6e6d8;border-radius:22px;padding:25px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
+.kicker{color:var(--g);font-size:13px;font-weight:bold}.hero h1{font-size:clamp(27px,4vw,40px);line-height:1.2;color:#24543a;margin:12px 0}
+.hero p{color:#52665a;margin:0}.hero img{width:100%;height:190px;object-fit:cover;border-radius:15px}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.pill{background:#fff;border:1px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px}
+.progress{height:9px;background:#d9e7dc;border-radius:20px;margin-top:12px;overflow:hidden}.bar{height:100%;width:0;background:var(--g);transition:.2s}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:17px;box-shadow:0 5px 18px #24372b08}
+h2{font-size:21px;color:#285c3d;margin:0 0 10px}h3{font-size:18px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:16px 0}.tab{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 5px;font-size:13px;color:#385344}.tab.active{background:var(--g);color:#fff}
+.task{display:none}.task.active{display:block}.options{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;color:var(--ink);min-height:54px}.opt.selected{border-color:var(--g);background:#edf5ef}.opt.correct{border-color:#32945a;background:#eaf7ed}.opt.wrong{border-color:#d56b5d;background:#fff0ed}
+.btn{background:var(--g);color:white;border:0;border-radius:11px;padding:11px 17px;font-weight:bold}.btn.light{background:#eef4ef;color:#285c3d;border:1px solid #d4e2d7}
+.feedback{display:none;padding:11px 13px;border-radius:11px;margin-top:12px}.feedback.show{display:block}.good{background:#eaf7ed;color:#23663a}.bad{background:#fff0ed;color:#963e32}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:13px 0}.choice{border:2px solid var(--line);border-radius:13px;background:white;padding:13px;text-align:center}.choice b{display:block;margin-top:5px}.choice .emoji{font-size:30px}
+label{display:block;font-weight:bold;margin:12px 0 5px}input,textarea{width:100%;padding:11px;border:1px solid #cbd9ce;border-radius:10px}textarea{min-height:75px;resize:vertical}
+.summary{background:#f1f6f1;border-radius:13px;padding:14px;margin-top:12px}.finish{font-size:20px;color:var(--g);font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+@media(max-width:650px){.wrap{padding:12px}.hero{grid-template-columns:1fr}.hero img{height:150px}.tabs{grid-template-columns:repeat(2,1fr)}.options,.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero">
+ <div><div class="kicker">საგანი: მე და საზოგადოება</div><h1>ექსკურსიას ვგეგმავთ ერთად! 🚌</h1>
+ <p>როგორ მოვემზადოთ, შევთანხმდეთ წესებზე და ვიზრუნოთ ერთმანეთზე ექსკურსიის დროს?</p>
+ <div class="stats"><span class="pill">⭐ ქულა: <b id="score">0</b></span><span class="pill">✓ შესრულებული: <b id="done">0/5</b></span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ </div>
+ <img src="https://images.unsplash.com/photo-1529156009893-ೂರ?auto=format&fit=crop&w=900&q=80" onerror="this.src='https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80'" alt="ბუნებაში ექსკურსია">
+</header>
+<section class="panel">
+<h2>აირჩიე დავალება</h2><p class="muted">მოსწავლეები პასუხობენ ინდივიდუალურად, რიგრიგობით, მასწავლებლის ლეპტოპისა და ეკრანის გამოყენებით.</p>
+<nav class="tabs">
+<button class="tab active" data-n="0">1. დაგეგმვა</button><button class="tab" data-n="1">2. პასუხისმგებლობა</button><button class="tab" data-n="2">3. ქცევის წესები</button><button class="tab" data-n="3">4. სიტუაცია</button><button class="tab" data-n="4">5. ჩემი გეგმა</button>
+</nav>
+<div class="task active" id="t0">
+<h3>📍 დავალება 1 — რა უნდა დავგეგმოთ?</h3><p>კლასი ექსკურსიაზე წასვლას აპირებს. მონიშნე ყველა საკითხი, რომელიც წინასწარ უნდა გაითვალისწინოთ.</p>
+<div class="cards" id="planChoices">
+<button class="choice" data-good="1"><span class="emoji">📍</span><b>დანიშნულების ადგილი</b></button>
+<button class="choice" data-good="1"><span class="emoji">🕒</span><b>წასვლისა და დაბრუნების დრო</b></button>
+<button class="choice" data-good="1"><span class="emoji">🚌</span><b>ტრანსპორტი და მარშრუტი</b></button>
+<button class="choice" data-good="1"><span class="emoji">🎒</span><b>საჭირო ნივთები</b></button>
+<button class="choice" data-good="0"><span class="emoji">🎲</span><b>გადაწყვეტილების მიღება გზაში</b></button>
+<button class="choice" data-good="1"><span class="emoji">📋</span><b>წესები და პასუხისმგებელი პირები</b></button>
+</div>
+<button class="btn" onclick="checkMulti()">პასუხის შემოწმება</button><div class="feedback" id="f0"></div>
+</div>
+<div class="task" id="t1">
+<h3>🤝 დავალება 2 — ვის რა პასუხისმგებლობა აქვს?</h3><p>აირჩიე ყველაზე შესაფერისი პასუხი.</p>
+<p><b>რატომ არის მნიშვნელოვანი, რომ ექსკურსიის მონაწილეებმა წინასწარ იცოდნენ შეთანხმებული წესები?</b></p>
+<div class="options" id="q1">
+<button class="opt" data-c="0">იმისთვის, რომ ყველამ მხოლოდ საკუთარი სურვილით იმოქმედოს.</button>
+<button class="opt" data-c="1">იმისთვის, რომ ყველამ იცოდეს, როგორ მოიქცეს და იზრუნოს საკუთარ და სხვების უსაფრთხოებაზე.</button>
+<button class="opt" data-c="0">იმისთვის, რომ ექსკურსიის დროს არავის მოუსმინონ.</button>
+</div><button class="btn" onclick="checkOne(1,'q1','f1')">პასუხის შემოწმება</button><div class="feedback" id="f1"></div>
+</div>
+<div class="task" id="t2">
+<h3>🌳 დავალება 3 — როგორ ვიქცევით საზოგადოებრივ სივრცეში?</h3><p>წაიკითხე ქცევის მაგალითები და მონიშნე, რომელი ქცევაა მისაღები.</p>
+<div class="cards" id="rules">
+<button class="choice" data-good="1"><span class="emoji">🗑️</span><b>ნაგავს ურნაში ვყრით</b></button>
+<button class="choice" data-good="0"><span class="emoji">🌱</span><b>მცენარეებს ვაზიანებთ</b></button>
+<button class="choice" data-good="1"><span class="emoji">👂</span><b>მოსმენითა და პატივისცემით ვეკიდებით სხვებს</b></button>
+<button class="choice" data-good="0"><span class="emoji">📢</span><b>ხმაურით სხვებს ვაწუხებთ</b></button>
+<button class="choice" data-good="1"><span class="emoji">🚶</span><b>შეთანხმებულ მარშრუტს მივყვებით</b></button>
+<button class="choice" data-good="1"><span class="emoji">🧑‍🤝‍🧑</span><b>ყურადღებას ვაქცევთ, რომ არავინ ჩამორჩეს</b></button>
+</div><button class="btn" onclick="checkRules()">პასუხის შემოწმება</button><div class="feedback" id="f2"></div>
+</div>
+<div class="task" id="t3">
+<h3>💬 დავალება 4 — რას მოიმოქმედებ?</h3><p id="scenario">ექსკურსიის დროს ხედავ, რომ ერთ-ერთი თანაკლასელი ჯგუფს ჩამორჩა. როგორ მოიქცევი?</p>
+<div class="options" id="q3">
+<button class="opt" data-c="0">არ მივაქცევ ყურადღებას და სხვებთან ერთად გავაგრძელებ გზას.</button>
+<button class="opt" data-c="1">შევატყობინებ მასწავლებელს ან პასუხისმგებელ უფროსს და მის მითითებას დაველოდები.</button>
+<button class="opt" data-c="0">მარტო წავალ მის საძებნელად.</button>
+</div><div class="row"><button class="btn" onclick="checkOne(3,'q3','f3')">პასუხის შემოწმება</button><button class="btn light" onclick="nextScenario()">სხვა სიტუაცია</button></div><div class="feedback" id="f3"></div>
+</div>
+<div class="task" id="t4">
+<h3>📝 დავალება 5 — ჩემი ექსკურსიის გეგმა</h3><p>წარმოიდგინე, რომ შენს კლასს ექსკურსიას სთავაზობ. შეავსე ველები.</p>
+<label for="where">1. სად წავიდოდით და რატომ?</label><input id="where" placeholder="ადგილი და მისი შერჩევის მიზეზი">
+<label for="prepare">2. რა უნდა მოვამზადოთ წინასწარ?</label><textarea id="prepare" placeholder="მაგალითად: მარშრუტი, დრო, საჭირო ნივთები..."></textarea>
+<label for="rulesText">3. ჩამოწერე ორი წესი, რომელზეც ყველა მონაწილე შევთანხმდებოდით.</label><textarea id="rulesText" placeholder="პირველი წესი... მეორე წესი..."></textarea>
+<button class="btn" onclick="finishPlan()">გეგმის დასრულება</button><div class="feedback" id="f4"></div>
+</div>
+</section>
+<section class="panel"><h2>გაკვეთილის შეჯამება</h2><div class="summary">კარგი ექსკურსია იწყება წინასწარი დაგეგმვით. თითოეულ მონაწილეს აქვს პასუხისმგებლობა — დაიცვას შეთანხმებული წესები, პატივი სცეს სხვებს და გაუფრთხილდეს გარემოს.</div><p class="finish" id="result">შენი შედეგი: 0 ქულა</p><button class="btn light" onclick="restart()">თავიდან დაწყება</button></section>
+<footer>სასწავლო ციფრული რესურსი • მე და საზოგადოება • „ექსკურსიას ვგეგმავთ ერთად!“</footer>
+</main>
+<script>
+let score=0,done=new Set(),scenario=0;
+const scenarios=[
+{q:"ექსკურსიის დროს ხედავ, რომ ერთ-ერთი თანაკლასელი ჯგუფს ჩამორჩა. როგორ მოიქცევი?",a:["არ მივაქცევ ყურადღებას და სხვებთან ერთად გავაგრძელებ გზას.","შევატყობინებ მასწავლებელს ან პასუხისმგებელ უფროსს და მის მითითებას დაველოდები.","მარტო წავალ მის საძებნელად."],c:1},
+{q:"პარკში მეგობარი ნაგვის დატოვებას აპირებს. რას ეტყვი?",a:["არაუშავს, ერთი ნაგავი არაფერს ცვლის.","შევახსენებ, რომ ნაგავი ურნაში უნდა მოვათავსოთ ან თან წავიღოთ.","მეც იქვე დავტოვებ ნაგავს."],c:1},
+{q:"ექსკურსიის ადგილზე სხვა დამთვალიერებლები არიან. როგორ მოვიქცევით?",a:["ვიქნებით თავაზიანები და არ შევაწუხებთ სხვებს.","ვიყვირებთ და გზას გადავუღობავთ.","არ გავითვალისწინებთ მათ საჭიროებებს."],c:0}
+];
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(+b.dataset.n));
+function show(n){document.querySelectorAll('.task').forEach((e,i)=>e.classList.toggle('active',i===n));document.querySelectorAll('.tab').forEach((e,i)=>e.classList.toggle('active',i===n))}
+['planChoices','rules'].forEach(id=>document.querySelectorAll('#'+id+' .choice').forEach(b=>b.onclick=()=>b.classList.toggle('selected')));
+function say(id,msg,ok){let e=document.getElementById(id);e.textContent=msg;e.className='feedback show '+(ok?'good':'bad')}
+function mark(n,pts){if(!done.has(n)){done.add(n);score+=pts}update()}
+function update(){document.getElementById('score').textContent=score;document.getElementById('done').textContent=done.size+'/5';document.getElementById('bar').style.width=done.size*20+'%';document.getElementById('result').textContent='შენი შედეგი: '+score+' ქულა'}
+function multiCheck(id,feed,n,msg){let all=[...document.querySelectorAll('#'+id+' .choice')],sel=all.filter(x=>x.classList.contains('selected'));let ok=sel.length===all.filter(x=>x.dataset.good==='1').length&&sel.every(x=>x.dataset.good==='1');all.forEach(x=>{x.classList.remove('correct','wrong');if(x.dataset.good==='1')x.classList.add('correct');else if(x.classList.contains('selected'))x.classList.add('wrong')});say(feed,ok?msg:'ზოგი პასუხი გამოგრჩა ან ზედმეტი მონიშნე. კიდევ ერთხელ დაფიქრდი.',ok);if(ok)mark(n,2)}
+function checkMulti(){multiCheck('planChoices','f0',0,'სწორია! ექსკურსიის წინ ყველა ეს საკითხი უნდა გავითვალისწინოთ.')}
+function checkRules(){multiCheck('rules','f2',2,'სწორია! ეს ქცევები გამოხატავს პასუხისმგებლობასა და პატივისცემას.')}
+function checkOne(n,id,feed){let all=[...document.querySelectorAll('#'+id+' .opt')],sel=all.find(x=>x.classList.contains('selected'));if(!sel){say(feed,'ჯერ აირჩიე პასუხი.',false);return}let ok=sel.dataset.c==='1';all.forEach(x=>{x.classList.remove('correct','wrong');if(x.dataset.c==='1')x.classList.add('correct');else if(x===sel)x.classList.add('wrong')});say(feed,ok?'სწორია! ეს არის პასუხისმგებლიანი და უსაფრთხო ქცევა.':'კიდევ ერთხელ დაფიქრდი, რომელი პასუხი ითვალისწინებს საკუთარ და სხვების უსაფრთხოებას.',ok);if(ok)mark(n,2)}
+function bindScenario(){let s=scenarios[scenario];document.getElementById('scenario').textContent=s.q;let box=document.getElementById('q3');box.innerHTML=s.a.map((a,i)=>`<button class="opt" data-c="${i===s.c?1:0}">${a}</button>`).join('');box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{box.querySelectorAll('.opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});document.getElementById('f3').className='feedback'}
+function nextScenario(){scenario=(scenario+1)%scenarios.length;bindScenario()}
+function finishPlan(){let a=document.getElementById('where').value.trim(),b=document.getElementById('prepare').value.trim(),c=document.getElementById('rulesText').value.trim();if(!a||!b||!c){say('f4','გთხოვ, შეავსე სამივე ველი.',false);return}say('f4','შესანიშნავია! შენ გაითვალისწინე ექსკურსიის ადგილი, მომზადება და მონაწილეთა შეთანხმებული წესები.',true);mark(4,2)}
+function restart(){score=0;done.clear();scenario=0;update();document.querySelectorAll('.selected,.correct,.wrong').forEach(x=>x.classList.remove('selected','correct','wrong'));document.querySelectorAll('.feedback').forEach(x=>x.className='feedback');['where','prepare','rulesText'].forEach(id=>document.getElementById(id).value='');bindScenario();show(0)}
+document.querySelectorAll('#q1 .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#q1 .opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});
+document.querySelectorAll('#q3 .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#q3 .opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected')});
+</script></body></html>
